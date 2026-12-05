@@ -1,0 +1,21 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require File.expand_path("#{File.dirname(__FILE__)}/../config/boot")
+
+require 'optparse'
+
+opts = {
+  output: File.expand_path("#{File.dirname(__FILE__)}/../pywb/static/recent-websites.json")
+}
+
+OptionParser.new do |parser|
+  parser.on('-o', '--output PATH', 'Where to write the recent websites JSON')
+  parser.on('-h', '--help') do
+    puts parser
+    exit
+  end
+end.parse!(into: opts)
+
+sites = RecentWebsites.new(output: opts[:output]).run
+puts "Wrote #{sites.length} websites to #{opts[:output]}"

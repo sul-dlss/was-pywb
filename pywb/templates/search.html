@@ -7,6 +7,7 @@
     window.wb_prefix = "{{ wb_prefix }}";
 </script>
 <script src="{{ static_prefix }}/search.js"></script>
+<script src="{{ static_prefix }}/recent-websites.js"></script>
 {% endblock %}
 {% block title %}{{ _('Stanford Web Archive Portal') }}{% endblock %}
 {% block body %}
@@ -103,64 +104,31 @@
     <input id="filter-expression" type="hidden" value="">
 
   </form>
-  <div class="row mt-5 featured-sites-header-container">
-    <p class="featured-sites-header">
-      {{ _('Featured archived sites') }}
-    </p>
+  <div id="recent-websites-section" hidden>
+    <div class="row mt-5 featured-sites-header-container">
+      <p class="featured-sites-header">
+        {{ _('Recently archived websites') }}
+      </p>
+    </div>
+    <div class="mt-4 featured-sites recent-websites" id="recent-websites"
+         data-src="{{ static_prefix }}/recent-websites.json"></div>
+    <template id="recent-website-card">
+      <div class="text-center featured-sites-figure">
+        <a class="site-link">
+          <figure>
+            <img class="border featured-sites-thumbnail" loading="lazy">
+            <figcaption class="mt-3 site-title"></figcaption>
+          </figure>
+        </a>
+        <div class="featured-sites-date">{{ _('Archived') }} <span class="site-date"></span></div>
+        <a class="featured-sites-collection"></a>
+      </div>
+    </template>
   </div>
-  <div class="row mt-4 featured-sites">
-    <div class="col-3 text-center featured-sites-figure">
-      <a href="https://swap.stanford.edu/was/19911206000000/http://slacvm.slac.stanford.edu/FIND/default.html">
-        <figure>
-          <img alt="SLAC first web page" src="{{ static_prefix }}/images/slac_259width.jpg" class="border featured-sites-thumbnail">
-          <figcaption class="mt-3">
-            SLAC first web page
-          </figcaption>
-        </figure>
-      </a>
-      <a href="https://searchworks.stanford.edu/view/wk956yb8565">
-        SLAC Earliest Websites Collection
-      </a>
-    </div>
-    <div class="col-3 text-center featured-sites-figure">
-      <a href="https://swap.stanford.edu/was/20170323182036/http://www.shpride.com/">
-        <figure>
-          <img alt="ShanghaiPRIDE" src="{{ static_prefix }}/images/shanghai_pride_259width.jpg" class="border featured-sites-thumbnail">
-          <figcaption class="mt-3">
-            ShanghaiPRIDE
-          </figcaption>
-        </figure>
-      </a>
-      <a href="https://searchworks.stanford.edu/view/jt898xc8096">
-        Chinese NGO Web Archive Collection
-      </a>
-    </div>
-    <div class="col-3 text-center featured-sites-figure">
-      <a href="https://swap.stanford.edu/was/20170311062618/https://www.atf.gov/resource-center/freedom-information-act-foia">
-        <figure>
-          <img alt="Bureau of Alcohol, Tobacco, Firearms and Explosives (ATF) Freedom of Information Act (FOIA)" src="{{ static_prefix }}/images/atf_foia_259width.jpg" class="border featured-sites-thumbnail">
-          <figcaption class="mt-3">
-            Bureau of Alcohol, Tobacco, Firearms and Explosives (ATF) Freedom of Information Act (FOIA)
-          </figcaption>
-        </figure>
-      </a>
-      <a href="https://searchworks.stanford.edu/view/bs665fm2060">
-        Freedom of Information Act Collection
-      </a>
-    </div>
-    <div class="col-3 text-center featured-sites-figure">
-      <a href="https://swap.stanford.edu/was/20180518001602/https://ourvision.stanford.edu/">
-        <figure>
-          <img alt="A Vision for Stanford" src="{{ static_prefix }}/images/vision_for_stanford_259width.jpg" class="border featured-sites-thumbnail">
-          <figcaption class="mt-3">
-            A Vision for Stanford
-          </figcaption>
-        </figure>
-      </a>
-      <a href="https://searchworks.stanford.edu/view/9516031">
-        Stanford University website collection
-      </a>
-    </div>
+  <div class="row mt-2 mb-5">
+    <a class="browse-all" href="https://searchworks.stanford.edu/?f%5Bformat_hsim%5D%5B%5D=Website%7CArchived+website&amp;sort=year">
+      {{ _('Browse all archived websites and their collections in SearchWorks') }}
+    </a>
   </div>
   {% if metadata %}
   <div class="row">

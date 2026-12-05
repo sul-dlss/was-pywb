@@ -87,9 +87,36 @@ body {
 
 .featured-sites-thumbnail {
   width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: top;
+}
+
+.featured-sites-collection {
+  font-weight: 600;
+}
+
+.featured-sites-date {
+  color: #767674;
+  font-size: 1rem;
 }
 
 .featured-sites-figure {
-  padding-left: 0;
-  padding-right: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.recent-websites {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .recent-websites {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.browse-all {
+  font-size: 1.2rem;
 }

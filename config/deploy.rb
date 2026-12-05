@@ -89,7 +89,21 @@ namespace :pydeps do
   end
 end
 
+namespace :recent_websites do
+  desc 'Write the recent websites JSON used by the homepage'
+  task :update do
+    on roles(:app) do
+      within(release_path) do
+        # The homepage hides the recent websites if the JSON is missing,
+        # so a SearchWorks outage shouldn't block a deploy.
+        execute :bundle, :exec, 'bin/recent_websites', raise_on_non_zero_exit: false
+      end
+    end
+  end
+end
+
 # update shared_configs before restarting app (from dlss-capistrano gem)
 before 'deploy:publishing', 'shared_configs:update'
 after 'deploy:publishing', 'uwsgi:restart'
 before 'uwsgi:restart', 'pydeps:install'
+before 'deploy:publishing', 'recent_websites:update'
