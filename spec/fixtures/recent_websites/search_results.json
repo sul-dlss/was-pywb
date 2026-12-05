@@ -1,0 +1,44 @@
+{
+  "response": {
+    "docs": [
+      {
+        "id": "bc123df4567",
+        "title_display": "Newest Site",
+        "pub_date": "June 4, 2025",
+        "file_id": ["bc123df4567%2Fthumbnail.jp2"],
+        "collection_with_title": ["a12345-|-Example Collection"]
+      },
+      {
+        "id": "no-thumbnail",
+        "title_display": "No Thumbnail",
+        "collection_with_title": ["a12345-|-Example Collection"]
+      },
+      {
+        "id": "no-collection",
+        "title_display": "No Collection",
+        "file_id": ["no-collection%2Fthumbnail.jp2"]
+      },
+      {
+        "id": "cd234fg5678",
+        "title_display": "Second Site",
+        "pub_date": "May 8, 2025",
+        "file_id": ["cd234fg5678%2Fthumbnail.jp2"],
+        "collection_with_title": ["a12345-|-Example Collection"]
+      },
+      {
+        "id": "df345gh6789",
+        "title_display": "Third Site From The Same Collection",
+        "pub_date": "May 8, 2025",
+        "file_id": ["df345gh6789%2Fthumbnail.jp2"],
+        "collection_with_title": ["a12345-|-Example Collection"]
+      },
+      {
+        "id": "fg456hj7890",
+        "title_display": "Replays Elsewhere",
+        "pub_date": "May 1, 2025",
+        "file_id": ["fg456hj7890%2Fthumbnail.jp2"],
+        "collection_with_title": ["gh567jk8901-|-Other Collection"]
+      }
+    ]
+  }
+}
