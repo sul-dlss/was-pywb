@@ -33,6 +33,21 @@ Then you will need to update the index by running `cdxj-indexer` (using the UV P
 $ docker compose exec pywb uv run cdxj-indexer /web-archiving-stacks/data/collections/ --output /web-archiving-stacks/data/indexes/cdxj/index.cdxj --sort --post-append
 ```
 
+### Checking the replay header layout
+
+With the development server running and the bundled APOD fixture loaded, the
+standalone browser regression checks the desktop replay header at 992–1920px
+and runs an axe accessibility scan. It does not contact external sites.
+
+```bash
+npm install --prefix /tmp/was-pywb-browser-test playwright-core@1.66.1 axe-core@4.14.1
+/tmp/was-pywb-browser-test/node_modules/.bin/playwright-core install chromium
+NODE_PATH=/tmp/was-pywb-browser-test/node_modules node spec/replay_header_check.cjs
+```
+
+Set `PYWB_TEST_ORIGIN` to a different local development URL or
+`CHROMIUM_EXECUTABLE_PATH` to use an installed Chromium binary.
+
 ### Generating WARC data
 
 Consider the [--warc-file option of wget](https://wiki.archiveteam.org/index.php/Wget_with_WARC_output) or [ArchiveWeb.page](https://ArchiveWeb.page) (a Chrome extension) for creating local test WARC data. This can sometimes be helpful when trying to determine why certain sites are not replaying correctly.

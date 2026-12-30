@@ -1,0 +1,15 @@
+/* The replay toolbar is a single flex row at pywb's desktop breakpoint.
+ * Allow the URL field to shrink between the logo and capture controls.
+ * pywb's fixed input widths otherwise push both ends outside the viewport.
+ */
+@media (min-width: 992px) {
+  .top-navbar #searchdiv,
+  .top-navbar #searchdiv form {
+    min-width: 0;
+  }
+
+  .top-navbar #searchdiv form,
+  .top-navbar #theurl {
+    max-width: 100%;
+  }
+}
